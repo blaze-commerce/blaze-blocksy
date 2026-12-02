@@ -37,6 +37,15 @@ define( 'BLOCKSY_CHILD_PATH', trailingslashit( get_stylesheet_directory() ) );
 // URL to child theme root (with trailing slash).
 define( 'BLOCKSY_CHILD_URL', trailingslashit( get_stylesheet_directory_uri() ) );
 
+/**
+ * Per-site feature switches (custom/features.php, deployed with custom/ by bc-site-customizations). Loaded BEFORE the
+ * module loader so a `blocksy_child_feature_enabled` filter can keep an optional module from loading at all
+ * (custom/custom.php loads after the modules, too late for that). Optional: most sites have no such file.
+ */
+if ( file_exists( BLOCKSY_CHILD_PATH . 'custom/features.php' ) ) {
+	require_once BLOCKSY_CHILD_PATH . 'custom/features.php';
+}
+
 // Load the module loader — everything else is bootstrapped from there.
 require_once BLOCKSY_CHILD_PATH . 'inc/loader.php';
 

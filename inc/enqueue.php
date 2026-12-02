@@ -117,7 +117,12 @@ function blocksy_child_enqueue_styles() {
 			}
 		}
 		if ( is_checkout() ) {
-			blocksy_child_enqueue_component( 'woo-checkout', $css_url, $css_path );
+			// Generic checkout styling over Fluid Checkout. On for every site, whatever the client manifest says;
+			// a site that styles checkout through Fluid Checkout's own design settings turns it off with the
+			// `blocksy_child_feature_enabled` filter (feature 'woo-checkout-styles'), see inc/loader.php.
+			if ( apply_filters( 'blocksy_child_feature_enabled', true, 'woo-checkout-styles' ) ) {
+				blocksy_child_enqueue_component( 'woo-checkout', $css_url, $css_path );
+			}
 
 			// Auto-scroll to checkout error messages so customers notice them.
 			$checkout_error_js = BLOCKSY_CHILD_PATH . 'assets/js/checkout-error-scroll.js';
