@@ -42,24 +42,34 @@ function blocksy_child_load_module( $file ) {
  * Features are listed in the client's manifest.json under the "features" key.
  * If no features key exists, ALL features are enabled (backward compatible).
  *
+ * A site can switch a feature off (or on) with the `blocksy_child_feature_enabled` filter from
+ * custom/features.php, which loads before this loader: client manifests are global to the theme, so a
+ * per-site choice can't live in one. Example (a site styling checkout through Fluid Checkout's own design settings):
+ *   add_filter( 'blocksy_child_feature_enabled', function ( $on, $feature ) {
+ *       return in_array( $feature, array( 'checkout-order-summary', 'checkout-trust-badges', 'woo-checkout-styles' ), true ) ? false : $on;
+ *   }, 10, 2 );
+ *
  * @param string $feature Feature name (e.g., 'wishlist-offcanvas', 'product-tabs').
  * @return bool
  */
 function blocksy_child_feature_enabled( $feature ) {
 	global $blocksy_child_active_clients;
 
-	if ( empty( $blocksy_child_active_clients ) ) {
-		return true; // No client loaded yet — enable all features.
-	}
-
-	foreach ( $blocksy_child_active_clients as $client ) {
-		if ( ! isset( $client['manifest']['features'] ) ) {
-			return true; // No features key — enable all (backward compatible).
+	$on = true; // No client loaded, or a client without a features key: enable all (backward compatible).
+	if ( ! empty( $blocksy_child_active_clients ) ) {
+		$client = reset( $blocksy_child_active_clients );
+		if ( isset( $client['manifest']['features'] ) ) {
+			$on = in_array( $feature, $client['manifest']['features'], true );
 		}
-		return in_array( $feature, $client['manifest']['features'], true );
 	}
 
-	return true;
+	/**
+	 * Per-site override of a feature switch.
+	 *
+	 * @param bool   $on      Whether the feature is on (from the client manifest).
+	 * @param string $feature Feature name.
+	 */
+	return (bool) apply_filters( 'blocksy_child_feature_enabled', $on, $feature );
 }
 
 // --- Core Modules (always loaded) ---
