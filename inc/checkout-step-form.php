@@ -69,9 +69,16 @@ add_action( 'fc_checkout_contact_after_fields', function () {
 
 /**
  * Save newsletter opt-in to order meta.
+ *
+ * Written through the order object so it lands in the authoritative order
+ * store with HPOS on or off.
  */
 add_action( 'woocommerce_checkout_update_order_meta', function ( $order_id ) {
 	if ( ! empty( $_POST['bc_newsletter_optin'] ) ) {
-		update_post_meta( $order_id, '_bc_newsletter_optin', 'yes' );
+		$order = wc_get_order( $order_id );
+		if ( $order ) {
+			$order->update_meta_data( '_bc_newsletter_optin', 'yes' );
+			$order->save();
+		}
 	}
 } );

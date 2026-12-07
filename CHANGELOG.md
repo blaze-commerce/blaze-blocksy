@@ -1,3 +1,12 @@
+## [hpos-checkout-step-form] - 2026-11-30 (Newsletter opt-in saved through the order object, HPOS-safe)
+
+### Fixed
+- `inc/checkout-step-form.php`: the `woocommerce_checkout_update_order_meta` callback stored `_bc_newsletter_optin` with `update_post_meta()`, which never reaches `wp_wc_orders_meta` when HPOS is the authoritative order store. It now loads the order with `wc_get_order()` and calls `$order->update_meta_data( '_bc_newsletter_optin', 'yes' )` + `$order->save()`. Same key, same value, same condition; with HPOS off the value still lands in postmeta.
+
+### Context
+- Needed for Bonza's HPOS switch. Tested on Bonza staging (30 Nov 2026), HPOS off and on, real checkouts in Chromium + WebKit, en + de, box ticked and unticked: ticked orders read `yes` through `$order->get_meta()` and in both order tables, unticked orders store nothing, and checkout totals, fields and the thank-you page are unchanged.
+- In this repo, merging to main tags the next version (auto-version.yml) and dispatches release.yml, which publishes a GitHub release with the theme zip; no workflow deploys to a site.
+
 ## [z8udzkq2ge] - 2026-11-09 (Mini-cart +/− doubled after Blocksy 2.1.59)
 
 ### Fixed
