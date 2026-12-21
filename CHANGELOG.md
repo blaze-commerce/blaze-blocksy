@@ -1,3 +1,11 @@
+## [release-zip-dev-files] - 2026-12-21 (Theme zip leaves out docs, tests and Claude files)
+
+### Changed
+- `.github/workflows/release.yml`: the theme zip no longer includes `docs/`, `tests/`, `.claude/` or `claude-commands/` (48 files). None of them load at runtime. Until now they shipped to every site on this theme, where they could be opened under the theme folder.
+
+### Context
+- Release zips from Aug 2025 shipped a docs file holding a staging test-order URL to client sites. Only theme files belong in the zip. Sites that already have these folders keep them until the theme is next deployed by replacing the whole folder.
+
 ## [secret-scan] - 2026-12-21 (gitleaks on every PR and push to main)
 
 ### Added
