@@ -1,3 +1,16 @@
+## [secret-scan] - 2026-12-21 (gitleaks on every PR and push to main)
+
+### Added
+- `.github/workflows/secret-scan.yml`: runs gitleaks 8.30.1 (pinned, checksum-verified) on the commits each PR or push to main adds. Fails the check on a finding; output is redacted.
+- `.gitleaks.toml`: default gitleaks rules plus WooCommerce order keys, keyed order URLs (`order-received`, `view-order`, `order-pay` with `?key=`) and REST consumer keys/secrets.
+- `CLAUDE.md`: this repo is public, so no order data, customer data, credentials or client hostnames in commits.
+
+### Changed
+- `.github/workflows/release.yml`: the theme zip leaves out `CLAUDE.md` and `.gitleaks.toml`.
+
+### Context
+- A 2026-12 self-review found a keyed WooCommerce order URL from a staff test order on a staging site in this repo's history. That staging site no longer exists, so the key opens nothing. Nothing scanned this repo for secrets, so this adds the check.
+
 ## [hpos-checkout-step-form] - 2026-11-30 (Newsletter opt-in saved through the order object, HPOS-safe)
 
 ### Fixed
