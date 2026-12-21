@@ -1,0 +1,31 @@
+# gitleaks rules for blaze-blocksy, run by .github/workflows/secret-scan.yml.
+# This repo is public, and theme release zips ship docs/ and tests/ to client sites,
+# so anything committed here is published twice.
+# Default gitleaks rules plus WooCommerce access tokens the defaults miss.
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "woocommerce-order-key"
+description = "WooCommerce order key: opens the order-received / view-order page as a guest"
+regex = '''wc_order_[A-Za-z0-9]{8,}'''
+keywords = ["wc_order_"]
+
+[[rules]]
+id = "woocommerce-keyed-order-url"
+description = "WooCommerce order URL carrying a key"
+regex = '''(?i)(order-received|view-order|order-pay)/[0-9]+/?\?(.*&)?key='''
+keywords = ["order-received", "view-order", "order-pay"]
+
+[[rules]]
+id = "woocommerce-rest-consumer-key"
+description = "WooCommerce REST API consumer key"
+regex = '''\bck_[a-f0-9]{40}\b'''
+keywords = ["ck_"]
+
+[[rules]]
+id = "woocommerce-rest-consumer-secret"
+description = "WooCommerce REST API consumer secret"
+regex = '''\bcs_[a-f0-9]{40}\b'''
+keywords = ["cs_"]

@@ -28,7 +28,7 @@ jobs:
         run: |
           # Create temp directory with correct folder name (no version suffix)
           mkdir -p /tmp/blaze-blocksy
-          rsync -a --exclude='.git/' --exclude='.github/' --exclude='.gitignore' --exclude='README.md' --exclude='clients/' ./ /tmp/blaze-blocksy/
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='.gitignore' --exclude='README.md' --exclude='CLAUDE.md' --exclude='.gitleaks.toml' --exclude='clients/' ./ /tmp/blaze-blocksy/
           # Create zip with correct inner folder name
           cd /tmp
           zip -r "blaze-blocksy-${VERSION}.zip" blaze-blocksy/
